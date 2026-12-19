@@ -1,0 +1,34 @@
+services:
+  prompt-injection:
+    build:
+      context: ./labs/AI-01-prompt-injection
+    container_name: ai-lab-prompt-injection
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      LLM_API_URL: "http://model-runner.docker.internal/engines/v1"
+      LLM_MODEL: "ai/llama3.2:3B-Q4_K_M"
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    mem_limit: "1g"
+    cpus: 2.0
+    restart: "no"
+
+  enterprise-assistant:
+    build:
+      context: ./labs/AI-02-llm-appsec
+    container_name: ai-lab-enterprise
+    ports:
+      - "127.0.0.1:8502:8501"
+    environment:
+      LLM_API_URL: "http://model-runner.docker.internal/engines/v1"
+      LLM_MODEL: "ai/llama3.2:3B-Q4_K_M"
+    security_opt:
+      - "no-new-privileges:true"
+    cap_drop:
+      - ALL
+    mem_limit: "1g"
+    cpus: 2.0
+    restart: "no"
